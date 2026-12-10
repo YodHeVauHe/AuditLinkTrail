@@ -173,10 +173,11 @@ export function LedgerBackdrop({
     let last = performance.now();
     let running = false;
 
-    // One bright pulse climbing a spine at a time — a record being committed
+    // One bright pulse climbing a spine at a time — a record being committed.
+    // All pulse times are in seconds on the render clock (`render(now / 1000)`).
     type Pulse = { slab: Slab; t: number };
     let pulse: Pulse | null = null;
-    let nextPulseAt = 1400;
+    let nextPulseAt = 1.4;
 
     const scaleOf = (u: number) => 1 / (1 + DEPTH * u);
     const xOf = (u: number) =>
@@ -351,7 +352,7 @@ export function LedgerBackdrop({
             t: 0,
           };
         } else {
-          nextPulseAt = t + 400;
+          nextPulseAt = t + 0.4;
         }
       }
       if (pulse) {
@@ -383,7 +384,7 @@ export function LedgerBackdrop({
         }
         if (pulse.t >= 1) {
           pulse = null;
-          nextPulseAt = t + 1600 + rand() * 2400;
+          nextPulseAt = t + 1.6 + rand() * 2.4;
         }
       }
       ctx.globalAlpha = 1;

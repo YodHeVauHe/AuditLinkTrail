@@ -298,8 +298,13 @@ export function Presentation({ slides }: { slides: SlideMeta[] }) {
       ref={rootRef}
       className="relative h-dvh w-full overflow-hidden bg-ink text-cream select-none"
     >
-      {/* Ambient ledger backdrop — one layer shared by every slide */}
+      {/* Ambient ledger backdrop — one layer shared by every slide.
+          brand palette: the deck's tokens (globals.css) are near-black charcoal,
+          metallic gold and warm white, and LedgerBackdrop's `brand` palette
+          mirrors those exactly; electric was rejected because it introduces a
+          blue/cyan accent family that appears nowhere else in the deck. */}
       <LedgerBackdrop
+        palette="brand"
         intensity={slides[current].backdrop === "full" ? 1 : 0.16}
         focus={slides[current].backdrop === "full"}
       />

@@ -2,23 +2,12 @@
 
 import { Slide } from "@/components/presentation/slide";
 import { Reveal } from "@/components/presentation/reveal";
-import { NetworkVisualization } from "@/components/visualizations/network-visualization";
 import { AscentMark } from "@/components/brand/ascent-mark";
 
 export default function CoverSlide() {
   return (
     <Slide
       ariaLabel="Cover — AuditLinkTrail"
-      background={
-        <>
-          <div className="gold-aura absolute inset-0" />
-          <NetworkVisualization density={30} seed={11} opacity={0.8} />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#08080a_92%)]"
-          />
-        </>
-      }
       className="flex items-center justify-center"
     >
       <div className="w-full text-center">

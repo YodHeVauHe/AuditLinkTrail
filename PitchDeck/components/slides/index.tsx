@@ -46,7 +46,7 @@ export const slideIds = [
 ] as const;
 
 export const slides: SlideMeta[] = [
-  { id: "cover", num: "01", title: "Cover", component: () => <CoverSlide /> },
+  { id: "cover", num: "01", title: "Cover", backdrop: "full", component: () => <CoverSlide /> },
   { id: "problem", num: "02", title: "The Problem", component: () => <ProblemSlide /> },
   { id: "audit-gap", num: "03", title: "The Audit Gap", component: () => <AuditGapSlide /> },
   { id: "insight", num: "04", title: "The Insight", component: () => <InsightSlide /> },
@@ -66,5 +66,5 @@ export const slides: SlideMeta[] = [
   { id: "mvp", num: "18", title: "MVP", component: () => <MvpSlide /> },
   { id: "the-ask", num: "19", title: "The Ask", component: () => <AskSlide /> },
   { id: "roadmap", num: "20", title: "Roadmap", component: () => <RoadmapSlide /> },
-  { id: "closing", num: "21", title: "Closing", component: () => <ClosingSlide /> },
+  { id: "closing", num: "21", title: "Closing", backdrop: "full", component: () => <ClosingSlide /> },
 ];

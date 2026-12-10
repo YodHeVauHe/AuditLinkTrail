@@ -4,25 +4,11 @@ import { Slide } from "@/components/presentation/slide";
 import { SectionLabel } from "@/components/presentation/section-label";
 import { Reveal } from "@/components/presentation/reveal";
 import { GoldDivider } from "@/components/presentation/gold-divider";
-import { NetworkVisualization } from "@/components/visualizations/network-visualization";
 import { AscentMark } from "@/components/brand/ascent-mark";
 
 export default function ClosingSlide() {
   return (
-    <Slide
-      ariaLabel="Closing — AuditLinkTrail"
-      background={
-        <>
-          <div className="gold-aura absolute inset-0" />
-          <NetworkVisualization density={24} seed={23} opacity={0.55} />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,#08080a_90%)]"
-          />
-        </>
-      }
-      className=""
-    >
+    <Slide ariaLabel="Closing — AuditLinkTrail" className="">
       <div className="w-full">
         <Reveal>
           <SectionLabel index="21" title="Closing" />

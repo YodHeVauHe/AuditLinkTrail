@@ -14,6 +14,7 @@ import { ProgressIndicator } from "./progress-indicator";
 import { SlideNavigation } from "./slide-navigation";
 import { KeyboardHelp } from "./keyboard-help";
 import { AscentMark } from "@/components/brand/ascent-mark";
+import { LedgerBackdrop } from "@/components/visualizations/ledger-backdrop";
 
 export type SlideMeta = {
   /** Anchor id, e.g. "07-integrity-demo" */
@@ -22,6 +23,9 @@ export type SlideMeta = {
   num: string;
   /** Short title for the progress rail tooltip */
   title: string;
+  /** `full` shows the ledger backdrop at full strength behind centred text;
+   *  content slides default to a hushed version. */
+  backdrop?: "full";
   component: () => ReactNode;
 };
 
@@ -294,6 +298,12 @@ export function Presentation({ slides }: { slides: SlideMeta[] }) {
       ref={rootRef}
       className="relative h-dvh w-full overflow-hidden bg-ink text-cream select-none"
     >
+      {/* Ambient ledger backdrop — one layer shared by every slide */}
+      <LedgerBackdrop
+        intensity={slides[current].backdrop === "full" ? 1 : 0.16}
+        focus={slides[current].backdrop === "full"}
+      />
+
       {slides.map((slide, i) => {
         const state = i === current ? "active" : i < current ? "before" : "after";
         const shouldRender = Math.abs(i - current) <= 1 || visited.has(i);
